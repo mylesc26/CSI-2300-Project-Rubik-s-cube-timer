@@ -12,22 +12,40 @@ import javafx.scene.layout.Priority;
 import javafx.stage.Stage;
 import javafx.geometry.Pos;
 import javafx.geometry.Insets;
+import javafx.animation.Timeline;
+import javafx.animation.KeyFrame;
+import javafx.util.Duration;
+import javafx.scene.input.KeyCode;
 
 /**
  * JavaFX App
  */
 public class Window extends Application {
+    
+    private boolean spaceHeld = false;
 
     @Override
     public void start(Stage stage) {
 
-        // Scramble label
-        var label = new Label("Generated Scramble will go here");
+        Scramble scrambler = new Scramble();                      // 1. Instantiate the Scramble class
+        var label = new Label(scrambler.generateScramble());      // 2. Call generateScramble() and pass it to the Label
         label.setStyle("-fx-font-size: 30px;");
+        label.setStyle("-fx-font-size: 30px;");
+        
+        //Stopwatch functionality
+        Stopwatch stopwatch = new Stopwatch();
 
         // Timer label
         var timerLabel = new Label("Stopwatch timer will go here");
         timerLabel.setStyle("-fx-font-size: 60px;");
+        Timeline timer = new Timeline
+        (
+            new KeyFrame(Duration.millis(10), event -> {
+                timerLabel.setText(String.format("%.3f", stopwatch.getCurrentTime()));
+            })        
+        );
+        timer.setCycleCount(Timeline.INDEFINITE);
+        timer.play();
 
         // Statistics VBox
         VBox statsBox = new VBox();
@@ -104,10 +122,29 @@ public class Window extends Application {
         var scene = new Scene(root, 640, 480);
         stage.setScene(scene);
         stage.show();
+        scene.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.SPACE) {
+                if (stopwatch.isRunning()) 
+                {
+                    stopwatch.stop();
+                }
+                
+                else if (!spaceHeld) {
+                    spaceHeld = true;
+                }
+            }
+        });
+        
+        scene.setOnKeyReleased(event -> {
+            if (event.getCode() == KeyCode.SPACE && spaceHeld) {
+                stopwatch.start();
+                spaceHeld = false;
+            }
+        });
+        root.requestFocus();
     }
 
     public static void main(String[] args) {
         launch();
     }
-}
 }
