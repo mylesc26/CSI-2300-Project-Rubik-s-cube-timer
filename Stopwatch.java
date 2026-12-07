@@ -1,143 +1,167 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.rubiks_cube_scrambler;
 
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.control.Button;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.stage.Stage;
+import javafx.geometry.Pos;
+import javafx.geometry.Insets;
+import javafx.animation.Timeline;
+import javafx.animation.KeyFrame;
+import javafx.util.Duration;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+
 /**
- *
- * @author mylescollier
+ * JavaFX App
  */
+public class Window extends Application {
+    
+    private boolean spaceHeld = false;
 
-import java.util.ArrayList;
+    @Override
+    public void start(Stage stage) {
 
-public class Stopwatch 
-{
-    //Instance data for statistics window
-    private double best;
-    private double worst;
-    private double average;
-    private int solved;
-    private boolean running;
-    private long startTime;
-    private ArrayList<Double> solveTimes = new ArrayList<>();
-    
-    //constructor for the current state of the window
-    public Stopwatch()
-    {
-        this.best = 0.00;
-        this.worst = 0.00;
-        this.average = 0.00;
-        this.solved = 0;
-        this.running = false;       
-    }
-    
-    //method for the stopwatch start
-    public void start()
-    {
-        startTime = System.nanoTime();
-        running = true;
-    }
-    
-    //method for the stopwatch stop
-    public void stop()
-    {
-        if(running)
-        {
-            long endTime = System.nanoTime();
-            long elapsedTime = endTime - startTime;
-            double solveTime = elapsedTime / 1_000_000_000.0;
-            solveTimes.add(solveTime);
-            solved++;
-            calculateAverage();
-            
-            if (solved == 1) 
-            {
-                best = solveTime;
+        Scramble scrambler = new Scramble();                      // 1. Instantiate the Scramble class
+        var label = new Label(scrambler.generateScramble());      // 2. Call generateScramble() and pass it to the Label
+        label.setStyle("-fx-font-size: 30px;");
+        label.setStyle("-fx-font-size: 30px;");
+        
+        //Stopwatch functionality
+        Stopwatch stopwatch = new Stopwatch();
+
+        // Timer label
+        var timerLabel = new Label("Stopwatch timer will go here");
+        timerLabel.setStyle("-fx-font-size: 60px;");
+        Timeline timer = new Timeline
+        (
+            new KeyFrame(Duration.millis(10), event -> {
+                timerLabel.setText(String.format("%.3f", stopwatch.getCurrentTime()));
+            })        
+        );
+        timer.setCycleCount(Timeline.INDEFINITE);
+        timer.play();
+
+        // Statistics VBox
+        VBox statsBox = new VBox();
+
+        var bestStat = new Label("Best: --:--");
+        bestStat.setStyle("-fx-font-size: 30px;");
+
+        var worstStat = new Label("Worst: --:--");
+        worstStat.setStyle("-fx-font-size: 30px;");
+
+        var averageStat = new Label("Average: --:--");
+        averageStat.setStyle("-fx-font-size: 30px;");
+
+        var solvesStat = new Label("Solves Completed: 0");
+        Button clearButton = new Button("Clear Statistics");
+        clearButton.setOnAction(event -> {
+            stopwatch.clear();
+            bestStat.setText("Best: --:--");
+            worstStat.setText("Worst: --:--");
+            averageStat.setText("Average: --:--");
+            solvesStat.setText("Solves Completed: 0");
+            clearButton.getScene().getRoot().requestFocus();
+        });
+        solvesStat.setStyle("-fx-font-size: 30px;");
+
+        statsBox.setStyle("-fx-border-color: black; -fx-border-width: 2px; -fx-padding: 10px;");
+        statsBox.getChildren().addAll(bestStat, worstStat, averageStat, solvesStat, clearButton);
+        statsBox.setAlignment(Pos.CENTER_RIGHT);
+        statsBox.setPrefWidth(200);
+        statsBox.setPrefSize(300, 180);
+
+        // Algorithm buttons
+        var OLL = new Button("OLL");
+        var PLL = new Button("PLL");
+
+        OLL.setStyle("-fx-font-size: 20px; -fx-padding: 10px 25px;");
+        PLL.setStyle("-fx-font-size: 20px; -fx-padding: 10px 25px;");
+
+        // Button HBox
+        HBox buttonBox = new HBox(OLL, PLL);
+        buttonBox.setSpacing(15);
+        buttonBox.setAlignment(Pos.TOP_CENTER);
+
+        // Scrolling algorithm menu
+        VBox algorithmList = new VBox();
+
+        ScrollPane algorithmMenu = new ScrollPane(algorithmList);
+        algorithmMenu.setFitToWidth(true);
+
+        // Main algorithm VBox
+        VBox algorithmBox = new VBox(buttonBox, algorithmMenu);
+        algorithmBox.setSpacing(10);
+        algorithmBox.setAlignment(Pos.TOP_CENTER);
+        algorithmBox.setStyle("-fx-border-color: black; -fx-border-width: 2px; -fx-padding: 10px;");
+        algorithmBox.setPrefSize(250, 120);
+        algorithmBox.setMinSize(250, 120);
+        algorithmBox.setMaxSize(250, 120);
+
+        VBox.setVgrow(algorithmMenu, Priority.ALWAYS);
+
+        // Bottom section
+        BorderPane bottomSection = new BorderPane();
+        bottomSection.setLeft(algorithmBox);
+        algorithmBox.setTranslateX(150);
+        algorithmBox.setTranslateY(-15);
+        bottomSection.setRight(statsBox);
+
+        // Window layout
+        BorderPane root = new BorderPane();
+        root.setPadding(new Insets(45));
+
+        // Position labels
+        root.setTop(label);
+        root.setCenter(timerLabel);
+        root.setBottom(bottomSection);
+
+        // Center labels horizontally
+        BorderPane.setAlignment(label, Pos.TOP_CENTER);
+        BorderPane.setAlignment(timerLabel, Pos.CENTER);
+        BorderPane.setAlignment(statsBox, Pos.BOTTOM_RIGHT);
+
+        // Scene and stage
+        var scene = new Scene(root, 640, 480);
+        stage.setScene(scene);
+        stage.show();
+        scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            if (event.getCode() == KeyCode.SPACE) {
+                if (stopwatch.isRunning()) 
+                {
+                    stopwatch.stop();
+                    solvesStat.setText("Solves Completed: " + stopwatch.getSolved());
+                    bestStat.setText(String.format("Best: %.3f", stopwatch.getBest()));
+                    worstStat.setText(String.format("Worst: %.3f", stopwatch.getWorst()));
+                    averageStat.setText(String.format("Average: %.3f", stopwatch.getAverage()));
+                    label.setText(scrambler.generateScramble());
+                }
+                
+                else if (!spaceHeld) {
+                    spaceHeld = true;
+                }
             }
-            
-            if (solveTime < best)
-            {
-                best = solveTime;
+            event.consume();
+        });
+        
+        scene.addEventFilter(KeyEvent.KEY_RELEASED, event -> {
+            if (event.getCode() == KeyCode.SPACE && spaceHeld) {
+                stopwatch.start();
+                spaceHeld = false;
             }
-            
-            if (solveTime > worst)
-            {
-                worst = solveTime;
-            }
-            
-            running = false;
-        }
-    }
-    
-    //method for calculating the average of the last five solves
-    public void calculateAverage() 
-    {
-        if (solveTimes.size() >= 5) 
-        {
-            double total = 0;
-            int startIndex = solveTimes.size() - 5;
-
-            for (int i = startIndex; i < solveTimes.size(); i++) 
-            {
-                total += solveTimes.get(i);
-            }
-
-            average = total / 5;
-        }
-    }
-    
-    
-    //method for clearing all of the start times
-    public void clear()
-    {
-        solveTimes.clear();
-        best = 0.00;
-        worst = 0.00;
-        average = 0.00;
-        solved = 0;
-        running = false;
+            event.consume();
+        });
+        root.requestFocus();
     }
 
-    //timer functionality
-    public double getCurrentTime() 
-    {
-        if (running) 
-        {
-            return (System.nanoTime() - startTime) / 1_000_000_000.0;
-        }
-
-        if (solveTimes.isEmpty()) 
-        {
-            return 0.0;
-        }
-
-        return solveTimes.get(solveTimes.size() - 1);
-    }
-    
-    // getter methods for the instance data    
-    public double getBest()
-    {
-        return best;
-    }
-    
-    public double getWorst()
-    {
-        return worst;
-    }
-    
-    public double getAverage()
-    {
-        return average;
-    }
-    
-    public int getSolved()
-    {
-        return solved;
-    }
-    
-    public boolean isRunning() 
-    {
-        return running;
+    public static void main(String[] args) {
+        launch();
     }
 }
