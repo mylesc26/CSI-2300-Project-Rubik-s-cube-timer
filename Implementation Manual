@@ -1,0 +1,11 @@
+Implementation Manual
+
+Building upon the UML class diagram from the project proposal, the final version of this program is broken up into a few separate classes so that everything has its own job instead of being crammed into one file. The Window class is the main hub of the application and extends JavaFX's Application class to build the visual interface, keep track of key presses with the spaceHeld boolean, and connect the different parts of the program together. Instead of putting all of the backend logic directly inside Window, those features are handled by their own helper classes. The Stopwatch class runs the timer (start(), stop(), and getCurrentTime()) and saves recorded values inside an ArrayList<Double> (solveTimes) so it can calculate and update the best, worst, average, and solved fields. Along with that, the Scramble class builds and returns randomized move sequences from a static ScrambleMoves array. Lastly, the reference data is stored inside OLLCases (which Window keeps a direct reference to) and PLLCases (which gets created and used as needed), with both classes using matching String[] arrays and public getter methods to organize caseNames, algorithms, patternCategories, and categories, while a small SystemInfo class handles checking the Java and JavaFX versions.
+
+IMPORTANT NOTE ON FILES TO DOWNLOAD: 
+
+When you are assembling this project for yourself, your file structure is VERY important since the code in window.java is specific in how it gets the images for the algorithm setcion of this application. Download all described files above as well as the zip folders in the repo that conatin the images. The files are already formatted it is very important that none of the names of any of the images are changed otherwise the program will not work. 
+
+THIS CODE AT LINE 173 OF WINDOW.JAVA IS WHAT HELPS TO FORMAT SO EITHERR FOLLOW IT OR CHANGE THE CODE AS NECESSARY SO THAT THE CODE COMPILES
+
+getClass().getResourceAsStream("/images/oll/OLL_" + i + ".png")
