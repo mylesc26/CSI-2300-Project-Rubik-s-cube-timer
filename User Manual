@@ -1,0 +1,20 @@
+# This file is the user manual for this Rubiks Cube Scrambler project
+# this manual will describe the basic features of this program and how to use them
+
+# HOW TO READ CUBE NOTATION FOR SCRAMBLES AND ALGORITHMS
+Each set of moves whether that it is for a scramble or an algorithm is broken up into separate moves. Each move is made up of either one or two characters and spaces separate moves for example,  ( R U R' U'). 
+Each move always starts with a letter that tells you what side of the face to turn ( R = right face, L = left face, U = upper face, D = downward face, F = front face, and B = back face ). These faces will change relative to which way you are holding the cube. Each face letter may have an apostophe (R') or the number two (R2) next to it. These special modifiers indicate a counterclockwise turn and a 180 degree turn respectively and an omission of either of these two modifiers means a clockwise turn. One other thing to know is the case of the letter that begins each move, an uppercase letter means the outermost layer of that side is turned (U) and a lowercase letter (u) means that the outermost layer and the middle slice are turned in unison with each other according to whatever special modifier comes after it if any modifier is present. There is also notation for rotating the whole cube without turning any of its faces (x follows R turns, y follows U turns, and z follows F turns), special modifiers can apply here as well.
+
+# SCRAMBLE GENERRATOR
+The randomly generated and verified scramble used to scramble the cube for your solve is provided to you via the very top of the application window. A new scramble will be generated after a solve is completed and the timer is stopped.
+
+# STOPWATCH FUNCTIONALITY	
+The stopwatch is the main feature of the application and is what will record your times so it is important to know how to use it luckily for you it is quite easy! All you need to do is hold down the spacebar on your computer, (this will prime your timer). Once you let go of the spacebar the stopwatch in the center of the screen will start, this is when you solve your rubiks cube. Once you are done solving press the spacebar again and the timer will stop and your solve will be recorded and the statistics display will be updated.
+
+# Statistics Display
+The statistics display is in the bottom right corner of the main application window. The four fields featured in this section display stats about your solves. The categories that you will see in this window are Best, Worst, Average, and Solves completed. Average is calculated based on the last 5 solve times recorded. Below these four fields is a button called "Clear Statistics" that erases your solved history and resests all statistics fields to empty.
+
+#Algorithm Menu
+The algorithm menu is located at the bottom left corner of the screen. This section has two buttons at the top labelled OLL and PLL. Each of these acronyms correspond to two different steps in solving a rubiks cube. The user will click either one of the two buttons depending on what step needs to be solved. Each solving step button menu follows the same basic format, under the button a scrolling menu will appear with all of the algorithms that this program has to solve all cases of that step. The list is grouped by case categories that act as text label headers in the scrolling menu to separate categories. Once one of these buttons for an algorithm is clicked the right half of this section will populate with (in top down order) the category that the case belongs to, the actual name of that step, a picture of what that step looks like on the cube, and finally the algorithm that will solve that step.
+
+Happy Solving!
