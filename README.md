@@ -7,8 +7,6 @@ Build Desription: I have built a Rubiks cub scrambler as my final project for CS
 
 See the User Manual file in the Github Repo for more information on how to use the program as well as other helpful Rubiks cube information.
 
-Implementation Manual:
-
 
 
 ```mermaid
